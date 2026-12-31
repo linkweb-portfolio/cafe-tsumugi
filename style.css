@@ -1,34 +1,29 @@
 :root {
-  /* Colors */
   --c-ivory: #f6f1e7;
   --c-cream: #fbf8f1;
   --c-sand: #ece4d4;
   --c-brown: #6a4a35;
   --c-brown-dark: #4a3324;
   --c-charcoal: #2e2c29;
-  --c-greige: #756b63; /* スマホのヒーロー背景（明るく温かみのあるグレージュ。白文字とのコントラスト比 約5.2:1） */
+  --c-greige: #756b63;
   --c-sage: #7f8f76;
   --c-text: #3a3632;
   --c-text-sub: #7a736a;
   --c-line: rgba(46, 44, 41, 0.18);
   --c-line-light: rgba(246, 241, 231, 0.28);
 
-  /* Fonts */
   --font-serif: "Shippori Mincho", "Yu Mincho", "游明朝", "Hiragino Mincho ProN",
     serif;
   --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic",
     "游ゴシック", Meiryo, sans-serif;
   --font-en: "Cormorant Garamond", "Times New Roman", serif;
 
-  /* Layout */
   --container: 1120px;
   --gutter: 40px;
   --header-h: 76px;
   --section-pad: 140px;
 }
 
-/* 2. Reset / Base
-   ========================================================================== */
 *,
 *::before,
 *::after {
@@ -102,8 +97,6 @@ a {
   top: 16px;
 }
 
-/* 3. Layout helpers
-   ========================================================================== */
 .container {
   width: min(100% - (var(--gutter) * 2), var(--container));
   margin-inline: auto;
@@ -113,8 +106,6 @@ a {
   padding-block: var(--section-pad);
 }
 
-/* 4. Header / Navigation
-   ========================================================================== */
 .site-header {
   --header-fg: #fff;
   position: fixed;
@@ -139,8 +130,6 @@ a {
   border-bottom-color: var(--c-line);
 }
 
-/* 写真の上では、ごく薄い暗めのグラデーションと軽い影で白い文字の可読性を確保する
-   （スクロール後・メニュー展開時は不要なので消す） */
 .site-header::before {
   content: "";
   position: absolute;
@@ -231,7 +220,6 @@ a {
   transform: scaleX(1);
 }
 
-/* Hamburger (mobile only) */
 .nav-toggle {
   display: none;
   position: relative;
@@ -272,8 +260,6 @@ a {
   transform: rotate(-25deg);
 }
 
-/* 5. Hero
-   ========================================================================== */
 .hero {
   position: relative;
   height: 100vh;
@@ -300,7 +286,6 @@ a {
   object-position: center 45%;
 }
 
-/* 写真の明るさを活かしつつ、文字が読めるように下部と上部だけ暗く */
 .hero::after {
   content: "";
   position: absolute;
@@ -330,11 +315,9 @@ a {
   font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: 0.3em;
-  /* 写真の上でも読めるよう、控えめな影で文字の輪郭を支える */
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 16px rgba(0, 0, 0, 0.35);
 }
 
-/* 英字を細い線で左右から挟む */
 .hero__eyebrow::before,
 .hero__eyebrow::after {
   content: "";
@@ -350,7 +333,6 @@ a {
   margin-right: 16px;
 }
 
-/* 文字末尾の字間（0.3em）ぶんを引いて、左右の間隔を揃える */
 .hero__eyebrow::after {
   margin-left: calc(16px - 0.3em);
 }
@@ -365,8 +347,6 @@ a {
 
 .hero__title span {
   display: inline-block;
-  /* 句読点を外した代わりに、2つの文節の間を左右均等の余白（合計0.5em）で空ける。
-     折り返して2行になっても、各行の中央揃えがずれない */
   padding-inline: 0.25em;
 }
 
@@ -399,8 +379,6 @@ a {
   background: rgba(255, 255, 255, 0.7);
 }
 
-/* 6. Section heading
-   ========================================================================== */
 .section-head {
   margin-bottom: 40px;
 }
@@ -422,7 +400,6 @@ a {
   color: var(--c-sage);
 }
 
-/* 英字見出しを細い線で左右から挟む（左寄せ・中央寄せ共通） */
 .section-head__en::before,
 .section-head__en::after {
   content: "";
@@ -432,7 +409,6 @@ a {
   background: currentColor;
 }
 
-/* 文字末尾の字間ぶんを打ち消し、左右の線との間隔を揃える */
 .section-head__en::after {
   margin-left: -0.32em;
 }
@@ -458,19 +434,14 @@ a {
   color: var(--c-ivory);
 }
 
-/* 文章中の文節のまとまり。折り返すときは、このまとまりの区切りで改行される */
 .ph {
   display: inline-block;
 }
 
-/* 7. Concept
-   ========================================================================== */
 .concept {
   background: var(--c-cream);
 }
 
-/* 左：タイトル＋説明文、右：写真（BOOK CORNERと同じ構成）。
-   スマホでは タイトル → 写真 → 説明文 の順に並べ替える */
 .concept__grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -503,14 +474,11 @@ a {
   grid-area: text;
   font-size: 1rem;
   line-height: 2.2;
-  /* PC：最終行だけが短くならないよう、各行の長さをそろえて折り返す（スマホは下の指定で pretty に戻す） */
   text-wrap: balance;
   word-break: auto-phrase;
   line-break: strict;
 }
 
-/* 8. Menu
-   ========================================================================== */
 .menu {
   background: var(--c-sand);
 }
@@ -562,8 +530,6 @@ a {
   color: var(--c-text-sub);
 }
 
-/* 9. Book Corner
-   ========================================================================== */
 .book {
   background: var(--c-charcoal);
   color: var(--c-ivory);
@@ -607,8 +573,6 @@ a {
   object-position: 35% center;
 }
 
-/* 10. Gallery
-   ========================================================================== */
 .gallery {
   background: var(--c-cream);
 }
@@ -638,8 +602,6 @@ a {
   color: var(--c-text-sub);
 }
 
-/* 11. News
-   ========================================================================== */
 .news {
   padding-block: 120px;
 }
@@ -655,7 +617,6 @@ a {
   margin-bottom: 0;
 }
 
-/* お知らせ一覧：各項目を細い罫線で区切り、日付・カテゴリー・タイトルを横に並べる */
 .news__list {
   border-top: 1px solid var(--c-line);
 }
@@ -664,8 +625,6 @@ a {
   border-bottom: 1px solid var(--c-line);
 }
 
-/* アコーディオン：タイトル行（summary）をクリック／Enter／Space で本文が開閉する。
-   別ページへは移動しない。初期状態はすべて閉じている */
 .news__summary {
   position: relative;
   display: flex;
@@ -680,7 +639,6 @@ a {
   display: none;
 }
 
-/* 右端の開閉表示：閉じているときは「＋」、開いているときは「−」 */
 .news__summary::after {
   content: "+";
   position: absolute;
@@ -739,8 +697,6 @@ a {
   padding-left: 0;
 }
 
-/* 12. Access
-   ========================================================================== */
 .access {
   padding-top: 0;
 }
@@ -775,20 +731,16 @@ a {
   font-size: 0.9375rem;
 }
 
-/* 店舗情報全体とマップ画像を、左右それぞれ縦の中央で揃える */
 .access__list,
 .access__map {
   align-self: center;
 }
 
-/* マップ画像：縦横比を保ち、トリミングや枠は付けない */
 .access__map img {
   width: 100%;
   height: auto;
 }
 
-/* 13. Footer
-   ========================================================================== */
 .site-footer {
   padding-block: 72px 48px;
   background: var(--c-brown-dark);
@@ -846,8 +798,6 @@ a {
   opacity: 0.65;
 }
 
-/* 14. Reveal animation（控えめなフェードのみ）
-   ========================================================================== */
 .js .reveal {
   opacity: 0;
   transform: translateY(16px);
@@ -867,10 +817,6 @@ a {
   }
 }
 
-/* 15. Responsive
-   ========================================================================== */
-
-/* Tablet */
 @media (max-width: 1024px) {
   :root {
     --gutter: 32px;
@@ -899,7 +845,6 @@ a {
   }
 }
 
-/* Mobile */
 @media (max-width: 768px) {
   :root {
     --gutter: 24px;
@@ -911,7 +856,6 @@ a {
     font-size: 0.9375rem;
   }
 
-  /* Navigation → full screen menu */
   .nav-toggle {
     display: block;
     margin-right: -10px;
@@ -952,11 +896,6 @@ a {
     display: none;
   }
 
-  /* Hero：スマホでは写真を縦長に大きく表示し、入口・暖簾・看板・黒板を中心に見せる
-     （建物全体ではなく、店の魅力が伝わる部分を優先。左側の窓は画面外に切れる）。
-     暗いフィルターはかけず、object-fit: cover と object-position で表示位置を決める。
-     ヘッダーは写真の上ではなく、写真の上のグレージュの面に置き、文字が写真に埋もれないようにする。
-     キャッチコピーは写真の下の同じグレージュの面に置く。 */
   .hero {
     display: flex;
     flex-direction: column;
@@ -971,14 +910,10 @@ a {
     display: none;
   }
 
-  /* スマホのヘッダーはグレージュの面の上にあり、白文字は十分なコントラストがある。
-     PC用の暗いグラデーションを無効にして、背景色を指定どおりの明るさに保ち、写真上端も暗くしない */
   .site-header::before {
     display: none;
   }
 
-  /* 縦横比で高さを決めるので、どのスマホ幅でも同じ範囲が見える（max-height は低い画面での上限）。
-     写真の縦方向は常に全体が見えており、縦横比を小さくしても上下は切れない（左右の見える範囲だけが広がる） */
   .hero__image {
     position: relative;
     inset: auto;
@@ -994,8 +929,6 @@ a {
     object-position: 80% center;
   }
 
-  /* 写真の上端・下端だけを、背景のグレージュ（rgb 117, 107, 99）に段階的になじませる。
-     写真は暗くせず、薄い段階から少しずつ背景色に近づける。看板・暖簾・黒板にはかからない範囲 */
   .hero__image::before,
   .hero__image::after {
     content: "";
@@ -1060,8 +993,6 @@ a {
     margin-left: calc(12px - 0.3em);
   }
 
-  /* キャッチコピー：無理に1行に収めず、文節の区切りで自然に折り返す
-     （各文節は途中で切れず、幅が足りない場合のみ文節の中で折り返す） */
   .hero__title {
     font-size: clamp(1.4rem, 6.4vw, 1.75rem);
     line-height: 1.7;
@@ -1085,7 +1016,6 @@ a {
     height: 44px;
   }
 
-  /* Section heading：スマホでは見出しを中央揃えにし、左右対称の装飾線とそろえる（本文は左揃えのまま） */
   .section-head {
     margin-bottom: 28px;
     text-align: center;
@@ -1106,8 +1036,6 @@ a {
     width: 28px;
   }
 
-  /* 改行：文節の区切りで折り返し、1〜2文字だけが次の行に残るのを防ぐ
-     （word-break: auto-phrase / text-wrap は、非対応のブラウザでは無視されるだけで表示は崩れません） */
   .section-head__ja {
     font-size: 1.375rem;
     letter-spacing: 0.08em;
@@ -1130,14 +1058,12 @@ a {
     line-height: 2.05;
   }
 
-  /* 説明文：CONCEPTと同じ。ブロックは中央に置き、文章は左揃え。1行が長くなりすぎないよう最大幅を制限する */
   .book__text {
     max-width: 20em;
     margin-inline: auto;
     text-align: left;
   }
 
-  /* Concept：タイトル → 写真 → 説明文 の順（他のセクションとそろえる） */
   .concept__grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
@@ -1157,14 +1083,12 @@ a {
     aspect-ratio: 4 / 3;
   }
 
-  /* 説明文：ブロックは中央に置き、文章は左揃え。1行が長くなりすぎないよう最大幅を制限する */
   .concept__text {
     max-width: 20em;
     margin-inline: auto;
     text-align: left;
   }
 
-  /* Menu */
   .menu__media img {
     aspect-ratio: 4 / 3;
   }
@@ -1179,15 +1103,12 @@ a {
     margin-top: 36px;
   }
 
-  /* 各項目の中身：CONCEPT・BOOK CORNERの説明文と同じ幅（20em＝320px）のブロックを中央に置き、文章は左揃え。
-     上の区切り線は画面幅のまま。幅が320pxに満たない画面では余白は0になる */
   .menu__item-en,
   .menu__item-ja,
   .menu__item-text {
     margin-inline: max(0px, calc((100% - 320px) / 2));
   }
 
-  /* Book：タイトル → 写真 → 説明文 の順（CONCEPT・MENU・GALLERYとそろえる） */
   .book__grid {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
@@ -1203,12 +1124,10 @@ a {
     margin-bottom: 40px;
   }
 
-  /* Gallery */
   .gallery__figure img {
     aspect-ratio: 4 / 3;
   }
 
-  /* News */
   .news {
     padding-block: 72px;
   }
@@ -1222,19 +1141,18 @@ a {
     margin-bottom: 0;
   }
 
-  /* お知らせ：日付とカテゴリーを上段、タイトルを下段に（行全体が押しやすい高さ） */
   .news__summary {
     flex-wrap: wrap;
     gap: 4px 20px;
-    padding: 24px 36px 24px 0;
+    padding: 24px 36px 24px max(0px, calc((100% - 320px) / 2));
   }
 
   .news__summary::after {
-    right: 4px;
+    right: max(4px, calc((100% - 320px) / 2));
   }
 
   .news__body {
-    padding: 0 0 24px;
+    padding: 0 max(0px, calc((100% - 320px) / 2)) 24px;
   }
 
   .news__category {
@@ -1245,7 +1163,6 @@ a {
     flex: 0 0 100%;
   }
 
-  /* Access */
   .access__grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1256,7 +1173,6 @@ a {
     gap: 16px;
   }
 
-  /* Footer */
   .site-footer {
     padding-block: 56px 36px;
   }
@@ -1265,7 +1181,6 @@ a {
     gap: 10px 24px;
   }
 
-  /* 注意書き：文節の区切りで折り返し、ブロックは中央、文章も中央揃え */
   .site-footer__note {
     max-width: 22em;
     margin: 6px auto 0;
