@@ -1,0 +1,1276 @@
+:root {
+  /* Colors */
+  --c-ivory: #f6f1e7;
+  --c-cream: #fbf8f1;
+  --c-sand: #ece4d4;
+  --c-brown: #6a4a35;
+  --c-brown-dark: #4a3324;
+  --c-charcoal: #2e2c29;
+  --c-greige: #756b63; /* スマホのヒーロー背景（明るく温かみのあるグレージュ。白文字とのコントラスト比 約5.2:1） */
+  --c-sage: #7f8f76;
+  --c-text: #3a3632;
+  --c-text-sub: #7a736a;
+  --c-line: rgba(46, 44, 41, 0.18);
+  --c-line-light: rgba(246, 241, 231, 0.28);
+
+  /* Fonts */
+  --font-serif: "Shippori Mincho", "Yu Mincho", "游明朝", "Hiragino Mincho ProN",
+    serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic",
+    "游ゴシック", Meiryo, sans-serif;
+  --font-en: "Cormorant Garamond", "Times New Roman", serif;
+
+  /* Layout */
+  --container: 1120px;
+  --gutter: 40px;
+  --header-h: 76px;
+  --section-pad: 140px;
+}
+
+/* 2. Reset / Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-ivory);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-locked {
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure,
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-sage);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 300;
+  padding: 10px 16px;
+  background: var(--c-charcoal);
+  color: var(--c-ivory);
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 3. Layout helpers
+   ========================================================================== */
+.container {
+  width: min(100% - (var(--gutter) * 2), var(--container));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+/* 4. Header / Navigation
+   ========================================================================== */
+.site-header {
+  --header-fg: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  width: 100%;
+  height: var(--header-h);
+  color: var(--header-fg);
+  transition: background-color 0.4s ease, color 0.4s ease,
+    border-color 0.4s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+  --header-fg: var(--c-charcoal);
+}
+
+.site-header.is-scrolled {
+  background: rgba(246, 241, 231, 0.96);
+  border-bottom-color: var(--c-line);
+}
+
+/* 写真の上では、ごく薄い暗めのグラデーションと軽い影で白い文字の可読性を確保する
+   （スクロール後・メニュー展開時は不要なので消す） */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -40px 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(32, 24, 18, 0.55),
+    rgba(32, 24, 18, 0)
+  );
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.site-header.is-scrolled::before,
+.site-header.is-menu-open::before {
+  opacity: 0;
+}
+
+.site-header:not(.is-scrolled):not(.is-menu-open) .logo,
+.site-header:not(.is-scrolled):not(.is-menu-open) .global-nav__list a {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 10px rgba(0, 0, 0, 0.35);
+}
+
+.site-header__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100% - (var(--gutter) * 2), 1240px);
+  height: 100%;
+  margin-inline: auto;
+}
+
+.logo {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.logo__ja {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.logo__en {
+  margin-top: 4px;
+  font-family: var(--font-en);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  opacity: 0.92;
+}
+
+.global-nav__list {
+  display: flex;
+  gap: 40px;
+}
+
+.global-nav__list a {
+  position: relative;
+  display: inline-block;
+  padding: 6px 0;
+  font-family: var(--font-en);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+
+.global-nav__list a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.global-nav__list a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Hamburger (mobile only) */
+.nav-toggle {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-toggle__bar {
+  position: absolute;
+  left: 10px;
+  width: 24px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 0.3s ease, top 0.3s ease;
+}
+
+.nav-toggle__bar:nth-child(1) {
+  top: 18px;
+}
+
+.nav-toggle__bar:nth-child(2) {
+  top: 26px;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(1) {
+  top: 22px;
+  transform: rotate(25deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle__bar:nth-child(2) {
+  top: 22px;
+  transform: rotate(-25deg);
+}
+
+/* 5. Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 580px;
+  max-height: 1000px;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero__image,
+.hero__image img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+}
+
+.hero__image img {
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* 写真の明るさを活かしつつ、文字が読めるように下部と上部だけ暗く */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(32, 24, 18, 0.66) 0%,
+    rgba(32, 24, 18, 0.22) 42%,
+    rgba(32, 24, 18, 0.1) 70%,
+    rgba(32, 24, 18, 0.34) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: absolute;
+  left: 50%;
+  bottom: 12vh;
+  z-index: 1;
+  transform: translateX(-50%);
+  text-shadow: 0 1px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero__eyebrow {
+  margin-bottom: 20px;
+  font-family: var(--font-en);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  /* 写真の上でも読めるよう、控えめな影で文字の輪郭を支える */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 0 16px rgba(0, 0, 0, 0.35);
+}
+
+/* 英字を細い線で左右から挟む */
+.hero__eyebrow::before,
+.hero__eyebrow::after {
+  content: "";
+  display: inline-block;
+  width: 40px;
+  height: 1px;
+  vertical-align: middle;
+  background: currentColor;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+.hero__eyebrow::before {
+  margin-right: 16px;
+}
+
+/* 文字末尾の字間（0.3em）ぶんを引いて、左右の間隔を揃える */
+.hero__eyebrow::after {
+  margin-left: calc(16px - 0.3em);
+}
+
+.hero__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 4.2vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+}
+
+.hero__title span {
+  display: inline-block;
+  /* 句読点を外した代わりに、2つの文節の間を左右均等の余白（合計0.5em）で空ける。
+     折り返して2行になっても、各行の中央揃えがずれない */
+  padding-inline: 0.25em;
+}
+
+.hero__sub {
+  margin-top: 24px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.6vw, 1.25rem);
+  letter-spacing: 0.16em;
+}
+
+.hero__scroll {
+  position: absolute;
+  right: 40px;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-en);
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  writing-mode: vertical-rl;
+}
+
+.hero__scroll::after {
+  content: "";
+  width: 1px;
+  height: 64px;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+/* 6. Section heading
+   ========================================================================== */
+.section-head {
+  margin-bottom: 40px;
+}
+
+.section-head--center {
+  margin-bottom: 64px;
+  text-align: center;
+}
+
+.section-head__en {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-family: var(--font-en);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--c-sage);
+}
+
+/* 英字見出しを細い線で左右から挟む（左寄せ・中央寄せ共通） */
+.section-head__en::before,
+.section-head__en::after {
+  content: "";
+  flex: none;
+  width: 40px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* 文字末尾の字間ぶんを打ち消し、左右の線との間隔を揃える */
+.section-head__en::after {
+  margin-left: -0.32em;
+}
+
+.section-head--center .section-head__en {
+  justify-content: center;
+}
+
+.section-head__ja {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--c-brown-dark);
+}
+
+.section-head--light .section-head__en {
+  color: #b5c1ac;
+}
+
+.section-head--light .section-head__ja {
+  color: var(--c-ivory);
+}
+
+/* 文章中の文節のまとまり。折り返すときは、このまとまりの区切りで改行される */
+.ph {
+  display: inline-block;
+}
+
+/* 7. Concept
+   ========================================================================== */
+.concept {
+  background: var(--c-cream);
+}
+
+/* 左：タイトル＋説明文、右：写真（BOOK CORNERと同じ構成）。
+   スマホでは タイトル → 写真 → 説明文 の順に並べ替える */
+.concept__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ". media"
+    "head media"
+    "text media"
+    ". media";
+  column-gap: 96px;
+}
+
+.concept__head {
+  grid-area: head;
+}
+
+.concept__media {
+  grid-area: media;
+  align-self: center;
+}
+
+.concept__media img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: 20% center;
+}
+
+.concept__text {
+  grid-area: text;
+  font-size: 1rem;
+  line-height: 2.2;
+  /* PC：最終行だけが短くならないよう、各行の長さをそろえて折り返す（スマホは下の指定で pretty に戻す） */
+  text-wrap: balance;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+/* 8. Menu
+   ========================================================================== */
+.menu {
+  background: var(--c-sand);
+}
+
+.menu__media img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: center 55%;
+}
+
+.menu__items {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 64px;
+  margin-top: 64px;
+}
+
+.menu__item {
+  padding-top: 24px;
+  border-top: 1px solid var(--c-line);
+}
+
+.menu__item-en {
+  font-family: var(--font-en);
+  font-size: 0.8125rem;
+  letter-spacing: 0.28em;
+  color: var(--c-sage);
+}
+
+.menu__item-ja {
+  margin: 6px 0 12px;
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--c-brown-dark);
+}
+
+.menu__item-text {
+  font-size: 0.9375rem;
+  color: var(--c-text-sub);
+}
+
+.menu__note {
+  margin-top: 48px;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--c-text-sub);
+}
+
+/* 9. Book Corner
+   ========================================================================== */
+.book {
+  background: var(--c-charcoal);
+  color: var(--c-ivory);
+}
+
+.book__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ". media"
+    "head media"
+    "text media"
+    ". media";
+  column-gap: 96px;
+}
+
+.book__head {
+  grid-area: head;
+}
+
+.book__media {
+  grid-area: media;
+  align-self: center;
+}
+
+.book__text {
+  grid-area: text;
+  font-size: 1rem;
+  line-height: 2.2;
+  color: rgba(246, 241, 231, 0.85);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.book__media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 35% center;
+}
+
+/* 10. Gallery
+   ========================================================================== */
+.gallery {
+  background: var(--c-cream);
+}
+
+.gallery__figure {
+  width: min(100%, 960px);
+  margin-inline: auto;
+}
+
+.gallery__figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.gallery__caption {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-line);
+  text-align: center;
+}
+
+.gallery__caption-ja {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  letter-spacing: 0.1em;
+  color: var(--c-text-sub);
+}
+
+/* 11. News
+   ========================================================================== */
+.news {
+  padding-block: 120px;
+}
+
+.news__grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 64px;
+  align-items: start;
+}
+
+.news .section-head {
+  margin-bottom: 0;
+}
+
+/* お知らせ一覧：各項目を細い罫線で区切り、日付・カテゴリー・タイトルを横に並べる */
+.news__list {
+  border-top: 1px solid var(--c-line);
+}
+
+.news__item {
+  border-bottom: 1px solid var(--c-line);
+}
+
+/* アコーディオン：タイトル行（summary）をクリック／Enter／Space で本文が開閉する。
+   別ページへは移動しない。初期状態はすべて閉じている */
+.news__summary {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0 32px;
+  padding: 28px 40px 28px 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.news__summary::-webkit-details-marker {
+  display: none;
+}
+
+/* 右端の開閉表示：閉じているときは「＋」、開いているときは「−」 */
+.news__summary::after {
+  content: "+";
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  font-family: var(--font-en);
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--c-text-sub);
+}
+
+.news__details[open] .news__summary::after {
+  content: "\2212";
+}
+
+.news__date {
+  flex: none;
+  font-family: var(--font-en);
+  font-size: 0.9375rem;
+  letter-spacing: 0.14em;
+  color: var(--c-text-sub);
+}
+
+.news__category {
+  flex: none;
+  min-width: 7.5em;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  color: var(--c-text-sub);
+}
+
+.news__title {
+  flex: 1;
+  font-size: 0.9375rem;
+  color: var(--c-text);
+}
+
+.news__body {
+  padding: 0 40px 28px 8px;
+  font-size: 0.9375rem;
+  line-height: 2;
+  color: var(--c-text);
+  text-wrap: pretty;
+  word-break: auto-phrase;
+  line-break: strict;
+}
+
+.news__body p + p,
+.news__body ul + p,
+.news__body p + ul {
+  margin-top: 0.5em;
+}
+
+.news__schedule {
+  padding-left: 0;
+}
+
+/* 12. Access
+   ========================================================================== */
+.access {
+  padding-top: 0;
+}
+
+.access__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.access__row {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.access__row:first-child {
+  border-top: 1px solid var(--c-line);
+}
+
+.access__row dt {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  letter-spacing: 0.12em;
+  color: var(--c-brown-dark);
+}
+
+.access__row dd {
+  font-size: 0.9375rem;
+}
+
+/* 店舗情報全体とマップ画像を、左右それぞれ縦の中央で揃える */
+.access__list,
+.access__map {
+  align-self: center;
+}
+
+/* マップ画像：縦横比を保ち、トリミングや枠は付けない */
+.access__map img {
+  width: 100%;
+  height: auto;
+}
+
+/* 13. Footer
+   ========================================================================== */
+.site-footer {
+  padding-block: 72px 48px;
+  background: var(--c-brown-dark);
+  color: var(--c-ivory);
+  text-align: center;
+}
+
+.site-footer__name {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+.site-footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 36px;
+  margin-top: 32px;
+}
+
+.site-footer__nav a {
+  font-family: var(--font-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.2em;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer__nav a:hover {
+  opacity: 1;
+}
+
+.site-footer__copy {
+  margin-top: 48px;
+  padding-top: 28px;
+  border-top: 1px solid var(--c-line-light);
+  font-family: var(--font-en);
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+}
+
+.site-footer__credit {
+  margin-top: 6px;
+  font-family: var(--font-en);
+  font-size: 0.8125rem;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.site-footer__note {
+  margin-top: 6px;
+  font-size: 0.75rem;
+  opacity: 0.65;
+}
+
+/* 14. Reveal animation（控えめなフェードのみ）
+   ========================================================================== */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 15. Responsive
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --gutter: 32px;
+    --section-pad: 110px;
+  }
+
+  .global-nav__list {
+    gap: 28px;
+  }
+
+  .concept__grid {
+    column-gap: 56px;
+  }
+
+  .book__grid {
+    column-gap: 56px;
+  }
+
+  .news__grid {
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+  }
+
+  .access__grid {
+    gap: 40px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --gutter: 24px;
+    --header-h: 64px;
+    --section-pad: 80px;
+  }
+
+  body {
+    font-size: 0.9375rem;
+  }
+
+  /* Navigation → full screen menu */
+  .nav-toggle {
+    display: block;
+    margin-right: -10px;
+  }
+
+  .global-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: calc(var(--header-h) + 32px) 28px 40px;
+    background: var(--c-ivory);
+    color: var(--c-charcoal);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  .global-nav.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .global-nav__list {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .global-nav__list a {
+    display: block;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 1.0625rem;
+  }
+
+  .global-nav__list a::after {
+    display: none;
+  }
+
+  /* Hero：スマホでは写真を縦長に大きく表示し、入口・暖簾・看板・黒板を中心に見せる
+     （建物全体ではなく、店の魅力が伝わる部分を優先。左側の窓は画面外に切れる）。
+     暗いフィルターはかけず、object-fit: cover と object-position で表示位置を決める。
+     ヘッダーは写真の上ではなく、写真の上のグレージュの面に置き、文字が写真に埋もれないようにする。
+     キャッチコピーは写真の下の同じグレージュの面に置く。 */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-top: var(--header-h);
+    background: var(--c-greige);
+  }
+
+  .hero::after {
+    display: none;
+  }
+
+  /* スマホのヘッダーはグレージュの面の上にあり、白文字は十分なコントラストがある。
+     PC用の暗いグラデーションを無効にして、背景色を指定どおりの明るさに保ち、写真上端も暗くしない */
+  .site-header::before {
+    display: none;
+  }
+
+  /* 縦横比で高さを決めるので、どのスマホ幅でも同じ範囲が見える（max-height は低い画面での上限）。
+     写真の縦方向は常に全体が見えており、縦横比を小さくしても上下は切れない（左右の見える範囲だけが広がる） */
+  .hero__image {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 8 / 9;
+    max-height: 72vh;
+    max-height: 72svh;
+  }
+
+  .hero__image img {
+    position: absolute;
+    inset: 0;
+    object-position: 80% center;
+  }
+
+  /* 写真の上端・下端だけを、背景のグレージュ（rgb 117, 107, 99）に段階的になじませる。
+     写真は暗くせず、薄い段階から少しずつ背景色に近づける。看板・暖簾・黒板にはかからない範囲 */
+  .hero__image::before,
+  .hero__image::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero__image::before {
+    top: 0;
+    height: 5%;
+    background: linear-gradient(
+      to bottom,
+      rgba(117, 107, 99, 0.4) 0%,
+      rgba(117, 107, 99, 0.12) 55%,
+      rgba(117, 107, 99, 0) 100%
+    );
+  }
+
+  .hero__image::after {
+    bottom: 0;
+    height: 7%;
+    background: linear-gradient(
+      to bottom,
+      rgba(117, 107, 99, 0) 0%,
+      rgba(117, 107, 99, 0.08) 30%,
+      rgba(117, 107, 99, 0.25) 60%,
+      rgba(117, 107, 99, 0.6) 85%,
+      var(--c-greige) 100%
+    );
+  }
+
+  .hero__inner {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    padding-block: 32px 72px;
+    text-align: center;
+    text-shadow: none;
+  }
+
+  .hero__eyebrow {
+    margin-bottom: 14px;
+    font-size: 0.875rem;
+    text-shadow: none;
+  }
+
+  .hero__eyebrow::before,
+  .hero__eyebrow::after {
+    width: 24px;
+    box-shadow: none;
+  }
+
+  .hero__eyebrow::before {
+    margin-right: 12px;
+  }
+
+  .hero__eyebrow::after {
+    margin-left: calc(12px - 0.3em);
+  }
+
+  /* キャッチコピー：無理に1行に収めず、文節の区切りで自然に折り返す
+     （各文節は途中で切れず、幅が足りない場合のみ文節の中で折り返す） */
+  .hero__title {
+    font-size: clamp(1.4rem, 6.4vw, 1.75rem);
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    text-wrap: balance;
+  }
+
+  .hero__title span {
+    max-width: 100%;
+  }
+
+  .hero__sub {
+    margin-top: 16px;
+  }
+
+  .hero__scroll {
+    right: 20px;
+  }
+
+  .hero__scroll::after {
+    height: 44px;
+  }
+
+  /* Section heading：スマホでは見出しを中央揃えにし、左右対称の装飾線とそろえる（本文は左揃えのまま） */
+  .section-head {
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .section-head--center {
+    margin-bottom: 40px;
+  }
+
+  .section-head__en {
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-head__en::before,
+  .section-head__en::after {
+    width: 28px;
+  }
+
+  /* 改行：文節の区切りで折り返し、1〜2文字だけが次の行に残るのを防ぐ
+     （word-break: auto-phrase / text-wrap は、非対応のブラウザでは無視されるだけで表示は崩れません） */
+  .section-head__ja {
+    font-size: 1.375rem;
+    letter-spacing: 0.08em;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+
+  .concept__text,
+  .book__text,
+  .menu__item-text,
+  .menu__note,
+  .news__title {
+    text-wrap: pretty;
+    word-break: auto-phrase;
+    line-break: strict;
+  }
+
+  .concept__text,
+  .book__text {
+    line-height: 2.05;
+  }
+
+  /* 説明文：CONCEPTと同じ。ブロックは中央に置き、文章は左揃え。1行が長くなりすぎないよう最大幅を制限する */
+  .book__text {
+    max-width: 20em;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  /* Concept：タイトル → 写真 → 説明文 の順（他のセクションとそろえる） */
+  .concept__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "head"
+      "media"
+      "text";
+    column-gap: 0;
+  }
+
+  .concept__media {
+    align-self: stretch;
+    margin-bottom: 40px;
+  }
+
+  .concept__media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* 説明文：ブロックは中央に置き、文章は左揃え。1行が長くなりすぎないよう最大幅を制限する */
+  .concept__text {
+    max-width: 20em;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  /* Menu */
+  .menu__media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .menu__items {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .menu__note {
+    margin-top: 36px;
+  }
+
+  /* 各項目の中身：CONCEPT・BOOK CORNERの説明文と同じ幅（20em＝320px）のブロックを中央に置き、文章は左揃え。
+     上の区切り線は画面幅のまま。幅が320pxに満たない画面では余白は0になる */
+  .menu__item-en,
+  .menu__item-ja,
+  .menu__item-text {
+    margin-inline: max(0px, calc((100% - 320px) / 2));
+  }
+
+  /* Book：タイトル → 写真 → 説明文 の順（CONCEPT・MENU・GALLERYとそろえる） */
+  .book__grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "head"
+      "media"
+      "text";
+    column-gap: 0;
+  }
+
+  .book__media {
+    align-self: stretch;
+    margin-bottom: 40px;
+  }
+
+  /* Gallery */
+  .gallery__figure img {
+    aspect-ratio: 4 / 3;
+  }
+
+  /* News */
+  .news {
+    padding-block: 72px;
+  }
+
+  .news__grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .news .section-head {
+    margin-bottom: 0;
+  }
+
+  /* お知らせ：日付とカテゴリーを上段、タイトルを下段に（行全体が押しやすい高さ） */
+  .news__summary {
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    padding: 24px 36px 24px 0;
+  }
+
+  .news__summary::after {
+    right: 4px;
+  }
+
+  .news__body {
+    padding: 0 0 24px;
+  }
+
+  .news__category {
+    min-width: 0;
+  }
+
+  .news__title {
+    flex: 0 0 100%;
+  }
+
+  /* Access */
+  .access__grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .access__row {
+    grid-template-columns: 88px 1fr;
+    gap: 16px;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding-block: 56px 36px;
+  }
+
+  .site-footer__nav {
+    gap: 10px 24px;
+  }
+
+  /* 注意書き：文節の区切りで折り返し、ブロックは中央、文章も中央揃え */
+  .site-footer__note {
+    max-width: 22em;
+    margin: 6px auto 0;
+    font-size: 0.8125rem;
+    line-height: 1.9;
+    text-align: center;
+  }
+}

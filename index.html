@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>カフェ・つむぎ｜日々の喧騒を離れて ひと休み</title>
+    <meta
+      name="description"
+      content="古民家を改装した小さなカフェ「カフェ・つむぎ」。本と珈琲、ゆっくり流れる時間をお過ごしください。（架空の店舗を題材にしたポートフォリオ作品です）"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Sans+JP:wght@300;400;500&family=Shippori+Mincho:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#concept">本文へスキップ</a>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+      <div class="site-header__inner">
+        <a class="logo" href="#hero" aria-label="カフェ・つむぎ トップへ戻る">
+          <span class="logo__ja">カフェ・つむぎ</span>
+          <span class="logo__en">CAFÉ TSUMUGI</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="global-nav"
+          aria-expanded="false"
+          aria-label="メニューを開く"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+
+        <nav
+          class="global-nav"
+          id="global-nav"
+          aria-label="メインナビゲーション"
+        >
+          <ul class="global-nav__list">
+            <li><a href="#concept">CONCEPT</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#book-corner">BOOK CORNER</a></li>
+            <li><a href="#gallery">GALLERY</a></li>
+            <li><a href="#access">ACCESS</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="hero" aria-label="メインビジュアル">
+        <div class="hero__image">
+          <img
+            src="images/tsumugi-exterior.png"
+            alt="新緑に囲まれた古民家カフェ「カフェ・つむぎ」の外観。生成りの暖簾と木の看板、黒板が見える。"
+            width="1672"
+            height="941"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="hero__inner container">
+          <p class="hero__eyebrow">OLD HOUSE CAFÉ</p>
+          <h1 class="hero__title">
+            <span>日々の喧騒を離れて</span><span>ひと休み</span>
+          </h1>
+          <p class="hero__sub">本と珈琲、ゆっくり流れる時間。</p>
+        </div>
+        <a class="hero__scroll" href="#concept" aria-label="下へスクロール">
+          <span>SCROLL</span>
+        </a>
+      </section>
+
+      <!-- CONCEPT -->
+      <section class="section concept" id="concept">
+        <div class="container concept__grid">
+          <div class="section-head concept__head reveal">
+            <p class="section-head__en">CONCEPT</p>
+            <h2 class="section-head__ja">
+              <span class="ph">自分らしい時間を、</span
+              ><span class="ph">ここで</span>
+            </h2>
+          </div>
+
+          <figure class="concept__media reveal">
+            <img
+              src="images/tsumugi-interior.png"
+              alt="木の梁と格子窓のある店内。木のテーブルと椅子が並び、奥に和紙の提灯が下がっている"
+              width="818"
+              height="459"
+              loading="lazy"
+            />
+          </figure>
+
+          <p class="concept__text reveal">
+            本を読んだり、珈琲を味わったり、手仕事を楽しんだり。思い思いの過ごし方で、自分らしい時間をお過ごしいただけます。
+          </p>
+        </div>
+      </section>
+
+      <!-- MENU -->
+      <section class="section menu" id="menu">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <p class="section-head__en">MENU</p>
+            <h2 class="section-head__ja">珈琲と季節のお菓子</h2>
+          </div>
+
+          <figure class="menu__media reveal">
+            <img
+              src="images/tsumugi-menu.png"
+              alt="陶器のカップに入った珈琲と、ホイップとミントを添えたチーズケーキ"
+              width="1636"
+              height="900"
+              loading="lazy"
+            />
+          </figure>
+
+          <div class="menu__items reveal">
+            <article class="menu__item">
+              <p class="menu__item-en">COFFEE</p>
+              <h3 class="menu__item-ja">珈琲</h3>
+              <p class="menu__item-text">
+                <span class="ph">窓辺の光を眺めながら、</span
+                ><span class="ph">ゆっくりと珈琲を</span
+                ><span class="ph">お楽しみください。</span>
+              </p>
+            </article>
+            <article class="menu__item">
+              <p class="menu__item-en">SWEETS</p>
+              <h3 class="menu__item-ja">季節のお菓子</h3>
+              <p class="menu__item-text">
+                <span class="ph">珈琲にそっと寄り添う、</span
+                ><span class="ph">季節のお菓子を</span
+                ><span class="ph">ご用意します。</span>
+              </p>
+            </article>
+          </div>
+          <p class="menu__note reveal">
+            メニューの詳細・価格は掲載準備中です。
+          </p>
+        </div>
+      </section>
+
+      <!-- BOOK CORNER -->
+      <section class="section book" id="book-corner">
+        <div class="container book__grid">
+          <div class="section-head section-head--light book__head reveal">
+            <p class="section-head__en">BOOK CORNER</p>
+            <h2 class="section-head__ja">
+              <span class="ph">本と過ごす、</span
+              ><span class="ph">静かなひととき</span>
+            </h2>
+          </div>
+
+          <figure class="book__media reveal">
+            <img
+              src="images/tsumugi-reading.png"
+              alt="木の本棚に古書が並び、窓辺にクッションの椅子と花瓶が置かれた読書スペース"
+              width="1672"
+              height="941"
+              loading="lazy"
+            />
+          </figure>
+
+          <p class="book__text reveal">
+            カフェの一角に、小さな本棚があります。気になる一冊を手に取って、お気に入りの席でページをめくる。そんな静かなひとときを、ゆっくりとお過ごしください。
+          </p>
+        </div>
+      </section>
+
+      <!-- GALLERY -->
+      <section class="section gallery" id="gallery">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <p class="section-head__en">GALLERY</p>
+            <h2 class="section-head__ja">つむぎの風景</h2>
+          </div>
+
+          <figure class="gallery__figure reveal">
+            <img
+              src="images/tsumugi-gallery.png"
+              alt="ガラスの花瓶に挿した枝ものと、木のテーブルに重ねて置かれた本"
+              width="1636"
+              height="900"
+              loading="lazy"
+            />
+            <figcaption class="gallery__caption">
+              <span class="gallery__caption-ja"
+                ><span class="ph">木のぬくもりと、</span
+                ><span class="ph">窓から差し込むやわらかな光。</span></span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section class="section news" id="news">
+        <div class="container news__grid">
+          <div class="section-head reveal">
+            <p class="section-head__en">NEWS</p>
+            <h2 class="section-head__ja">お知らせ</h2>
+          </div>
+
+          <ul class="news__list reveal">
+            <li class="news__item">
+              <details class="news__details">
+                <summary class="news__summary">
+                  <time class="news__date" datetime="2026-12-15"
+                    >2026.12.15</time
+                  >
+                  <span class="news__category">お知らせ</span>
+                  <span class="news__title">年末年始の営業について</span>
+                </summary>
+                <div class="news__body">
+                  <p>
+                    <span class="ph">いつもカフェ・つむぎを</span
+                    ><span class="ph">ご利用いただき、</span
+                    ><span class="ph">ありがとうございます。</span>
+                  </p>
+                  <p>
+                    <span class="ph">年末年始の営業は、</span
+                    ><span class="ph">下記のとおりと</span
+                    ><span class="ph">させていただきます。</span>
+                  </p>
+                  <ul class="news__schedule">
+                    <li>
+                      <span class="ph">年内最終営業日：</span
+                      ><span class="ph">12月29日（9:00〜17:00）</span>
+                    </li>
+                    <li>
+                      <span class="ph">年末年始休業：</span
+                      ><span class="ph">12月30日〜1月4日</span>
+                    </li>
+                    <li>
+                      <span class="ph">年始営業開始日：</span
+                      ><span class="ph">1月5日（9:00〜17:00）</span>
+                    </li>
+                  </ul>
+                  <p>
+                    <span class="ph">新しい年も、</span
+                    ><span class="ph">皆さまがゆっくりと</span
+                    ><span class="ph">お過ごしいただける場所で</span
+                    ><span class="ph">ありたいと思っております。</span>
+                  </p>
+                </div>
+              </details>
+            </li>
+            <li class="news__item">
+              <details class="news__details">
+                <summary class="news__summary">
+                  <time class="news__date" datetime="2026-11-20"
+                    >2026.11.20</time
+                  >
+                  <span class="news__category">季節のお知らせ</span>
+                  <span class="news__title"
+                    ><span class="ph">冬の季節のお菓子を</span
+                    ><span class="ph">ご用意しました</span></span
+                  >
+                </summary>
+                <div class="news__body">
+                  <p>
+                    <span class="ph">寒さが深まり、</span
+                    ><span class="ph">温かい珈琲が恋しい</span
+                    ><span class="ph">季節となりました。</span>
+                  </p>
+                  <p>
+                    <span class="ph">冬の季節のお菓子として、</span
+                    ><span class="ph">りんごを使った</span
+                    ><span class="ph">焼き菓子を</span
+                    ><span class="ph">ご用意しております。</span>
+                  </p>
+                  <p>
+                    <span class="ph">窓辺の席で、</span
+                    ><span class="ph">冬の穏やかな</span
+                    ><span class="ph">ひとときを</span
+                    ><span class="ph">お楽しみください。</span>
+                  </p>
+                </div>
+              </details>
+            </li>
+            <li class="news__item">
+              <details class="news__details">
+                <summary class="news__summary">
+                  <time class="news__date" datetime="2026-09-01"
+                    >2026.09.01</time
+                  >
+                  <span class="news__category">お知らせ</span>
+                  <span class="news__title">ホームページを公開しました</span>
+                </summary>
+                <div class="news__body">
+                  <p>
+                    <span class="ph">カフェ・つむぎの</span
+                    ><span class="ph">ホームページを</span
+                    ><span class="ph">公開しました。</span>
+                  </p>
+                  <p>
+                    <span class="ph">お店のことや</span
+                    ><span class="ph">季節のお知らせを、</span
+                    ><span class="ph">こちらで</span
+                    ><span class="ph">お届けしてまいります。</span>
+                  </p>
+                  <p>
+                    <span class="ph">本と珈琲、</span
+                    ><span class="ph">ゆっくり流れる時間を</span
+                    ><span class="ph">お楽しみいただければ</span
+                    ><span class="ph">幸いです。</span>
+                  </p>
+                </div>
+              </details>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ACCESS -->
+      <section class="section access" id="access">
+        <div class="container">
+          <div class="section-head section-head--center reveal">
+            <p class="section-head__en">ACCESS</p>
+            <h2 class="section-head__ja">店舗情報</h2>
+          </div>
+
+          <div class="access__grid reveal">
+            <dl class="access__list">
+              <div class="access__row">
+                <dt>店名</dt>
+                <dd>カフェ・つむぎ</dd>
+              </div>
+              <div class="access__row">
+                <dt>営業時間</dt>
+                <dd>9:00〜17:00</dd>
+              </div>
+              <div class="access__row">
+                <dt>定休日</dt>
+                <dd>水・木定休</dd>
+              </div>
+              <div class="access__row">
+                <dt>電話番号</dt>
+                <dd>00-1234-5678</dd>
+              </div>
+              <div class="access__row">
+                <dt>アクセス</dt>
+                <dd>○○駅から徒歩約10分</dd>
+              </div>
+              <div class="access__row">
+                <dt>駐車場</dt>
+                <dd>あり（3台）</dd>
+              </div>
+            </dl>
+
+            <figure class="access__map">
+              <img
+                src="images/tsumugi-access-map.png"
+                alt="カフェ・つむぎ周辺のアクセスマップ"
+                loading="lazy"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p class="site-footer__name">カフェ・つむぎ</p>
+        <nav aria-label="フッターナビゲーション">
+          <ul class="site-footer__nav">
+            <li><a href="#concept">CONCEPT</a></li>
+            <li><a href="#menu">MENU</a></li>
+            <li><a href="#book-corner">BOOK CORNER</a></li>
+            <li><a href="#gallery">GALLERY</a></li>
+            <li><a href="#access">ACCESS</a></li>
+          </ul>
+        </nav>
+        <p class="site-footer__copy">&copy; 2026 カフェ・つむぎ</p>
+        <p class="site-footer__credit">
+          Website Design &amp; Development by Link Web
+        </p>
+        <p class="site-footer__note">
+          <span class="ph">※ 本サイトは架空の店舗を題材にした</span
+          ><span class="ph">ポートフォリオ作品です。</span>
+        </p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
